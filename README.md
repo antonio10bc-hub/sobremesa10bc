@@ -1,0 +1,5 @@
+# Sobremesa10bc
+
+Directorio de juegos pequeñitos para la sobremesa. HTML/CSS/JS puro, sin build.
+
+**Añadir un juego:** añade un bloque en `js/juegos.js` y su icono (cuadrado, ~180 px) en `img/juegos/`.

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Sobremesa10bc | Juegos para la sobremesa</title>
+  <meta name="description" content="Directorio de juegos pequeñitos para jugar en la mesa con el móvil: El Caballero, Cubilete, Ha habido un asesinato y más." />
+  <meta name="theme-color" content="#fbf6ea" />
+  <meta property="og:title" content="Sobremesa10bc" />
+  <meta property="og:description" content="Juegos pequeñitos para la sobremesa, con el móvil." />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="preload" href="fonts/fredoka-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/nunito-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <p class="hand hand-top">~ con el café y el postre ~</p>
+      <h1 class="logo">Sobremesa<span>10bc</span></h1>
+      <p class="sub">Juegos pequeñitos para jugar en la mesa con el móvil.</p>
+    </header>
+
+    <div class="filtros" role="group" aria-label="Filtrar juegos">
+      <button class="chip on" data-f="todos">Todos</button>
+      <button class="chip" data-f="Un móvil">Un móvil</button>
+      <button class="chip" data-f="Varios móviles">Varios móviles</button>
+    </div>
+
+    <section id="lista" class="lista" aria-live="polite"></section>
+
+    <p class="hand pronto">Pronto, más juegos en la mesa…</p>
+    <footer class="pie">Hecho a mano por <a href="https://antonio10bc.com" target="_blank" rel="noopener">antonio10bc</a></footer>
+  </main>
+
+  <script src="js/juegos.js"></script>
+  <script src="js/app.js"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+/* Estilo cartulina sobre cuaderno, heredado de El Caballero y Cubilete */
+@font-face { font-family: 'Fredoka'; font-weight: 600; font-display: swap; src: url(../fonts/fredoka-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Fredoka'; font-weight: 700; font-display: swap; src: url(../fonts/fredoka-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Nunito'; font-weight: 700; font-display: swap; src: url(../fonts/nunito-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Nunito'; font-weight: 800; font-display: swap; src: url(../fonts/nunito-latin-800-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Gochi Hand'; font-weight: 400; font-display: swap; src: url(../fonts/gochi-hand-latin-400-normal.woff2) format('woff2'); }
+
+:root {
+  --font-body: 'Nunito', system-ui, sans-serif;
+  --font-title: 'Fredoka', system-ui, sans-serif;
+  --font-hand: 'Gochi Hand', system-ui, sans-serif;
+  --c-ink: #3d2b1f;
+  --c-ink-soft: #4a2d18;
+  --c-muted: #8a6a4e;
+  --c-paper: #fffdf7;
+  --c-paper-warm: #fbf3e2;
+  --c-notebook: #fbf6ea;
+  --c-edge-1: #ece0c8;
+  --c-edge-2: #dcc6a0;
+  --c-gold: #ffcf6e;
+  --c-red: #c2512f;
+  --shadow-ink: rgba(90, 60, 30, 0.35);
+  --shadow-paper: 2px 3px 0 var(--shadow-ink);
+  --shadow-card: 3px 4px 0 var(--c-edge-1), 6px 8px 0 var(--c-edge-2), 9px 13px 16px rgba(110, 80, 40, 0.22);
+  --r: 4px;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0; min-height: 100%;
+  background:
+    linear-gradient(90deg, transparent 0 38px, rgba(214, 90, 70, 0.28) 38px 40px, transparent 40px),
+    repeating-linear-gradient(0deg, transparent 0 27px, rgba(120, 160, 200, 0.2) 27px 28px),
+    var(--c-notebook);
+  color: var(--c-ink);
+  font-family: var(--font-body);
+  font-weight: 700;
+}
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+
+.app {
+  max-width: 560px; margin: 0 auto;
+  padding: max(22px, env(safe-area-inset-top)) 18px max(24px, env(safe-area-inset-bottom)) 52px;
+}
+
+/* ---------- Cabecera ---------- */
+.hero { text-align: center; margin: 8px 0 18px; }
+.hand { font-family: var(--font-hand); color: var(--c-red); margin: 0; }
+.hand-top { font-size: 1.15rem; transform: rotate(-3deg); }
+.logo {
+  font-family: var(--font-title); font-weight: 700; color: var(--c-ink-soft);
+  font-size: clamp(2.3rem, 11vw, 3.4rem); line-height: 1; margin: 6px 0 8px;
+  letter-spacing: -0.5px; text-shadow: 2px 3px 0 var(--c-edge-1);
+}
+.logo span {
+  display: inline-block; font-size: 0.5em; margin-left: 4px; padding: 3px 8px 2px;
+  background: var(--c-gold); border-radius: var(--r); box-shadow: var(--shadow-paper);
+  transform: rotate(6deg) translateY(-0.6em); text-shadow: none;
+}
+.sub { margin: 0; color: var(--c-muted); font-size: 0.98rem; }
+
+/* ---------- Filtros ---------- */
+.filtros { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 26px; }
+.chip {
+  border: none; border-radius: var(--r); background: #fff; padding: 7px 12px; cursor: pointer;
+  font-size: 0.85rem; box-shadow: var(--shadow-paper); transition: transform 0.08s;
+}
+.chip:active { transform: translateY(2px); }
+.chip.on { background: var(--c-gold); }
+
+/* ---------- Tarjetas de juego ---------- */
+.lista { display: flex; flex-direction: column; gap: 30px; }
+.juego {
+  position: relative; display: grid; grid-template-columns: 72px 1fr; gap: 6px 14px; align-items: center;
+  background: var(--c-paper); border-radius: 3px; box-shadow: var(--shadow-card);
+  padding: 18px 16px 14px; text-decoration: none;
+  transform: rotate(var(--rot, -0.6deg));
+  animation: entra 0.45s cubic-bezier(.2, 1.4, .4, 1) both; animation-delay: calc(var(--i) * 70ms);
+  transition: transform 0.15s ease;
+}
+.juego:nth-child(even) { --rot: 0.7deg; }
+.juego:hover { transform: rotate(0deg) translateY(-3px); }
+.juego:active { transform: rotate(0deg) translateY(2px); }
+@keyframes entra { from { opacity: 0; transform: translateY(16px) rotate(-3deg); } }
+
+/* cinta adhesiva */
+.juego::before {
+  content: ''; position: absolute; top: -10px; left: 28px; width: 82px; height: 20px;
+  background: rgba(255, 226, 140, 0.85); transform: rotate(-5deg); pointer-events: none;
+}
+.juego:nth-child(even)::before { left: auto; right: 26px; transform: rotate(6deg); }
+.cinta-azul::before { background: rgba(170, 215, 240, 0.85); }
+.cinta-roja::before { background: rgba(240, 160, 150, 0.85); }
+.cinta-verde::before { background: rgba(170, 220, 150, 0.85); }
+
+.ico {
+  grid-row: 1 / 3; align-self: start; width: 72px; height: 72px; border-radius: 14px;
+  box-shadow: var(--shadow-paper); background: var(--c-paper-warm);
+}
+.info h2 { font-family: var(--font-title); font-weight: 700; font-size: 1.3rem; margin: 0 0 3px; color: var(--c-ink-soft); line-height: 1.1; }
+.info p { margin: 0; font-size: 0.9rem; line-height: 1.35; color: var(--c-ink); font-weight: 700; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.tag {
+  font-size: 0.74rem; padding: 3px 8px; border-radius: var(--r);
+  background: var(--c-paper-warm); box-shadow: 1px 2px 0 var(--shadow-ink);
+}
+.jugar {
+  grid-column: 2; justify-self: end; margin-top: 4px;
+  font-family: var(--font-title); font-weight: 700; font-size: 0.95rem;
+  background: var(--c-gold); padding: 7px 14px; border-radius: var(--r);
+  box-shadow: var(--shadow-paper); transform: rotate(-2deg);
+}
+
+.pronto { text-align: center; font-size: 1.2rem; margin: 34px 0 10px; transform: rotate(-2deg); }
+.pie { text-align: center; color: var(--c-muted); font-size: 0.8rem; margin-top: 18px; }
+.pie a { color: var(--c-ink-soft); }
+
+@media (prefers-reduced-motion: reduce) { .juego { animation: none; } }

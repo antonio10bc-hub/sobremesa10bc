@@ -1,0 +1,31 @@
+// Directorio de juegos. Para añadir uno nuevo: copia un bloque, pon su icono en img/juegos/ y listo.
+// jugadores: texto corto. modo: 'Un móvil' o 'Varios móviles'. cinta: color de la cinta adhesiva.
+window.JUEGOS = [
+  {
+    nombre: 'El Caballero',
+    url: 'https://el-caballero.vercel.app/',
+    icono: 'img/juegos/el-caballero.png',
+    desc: 'Pon los móviles en círculo sobre la mesa: el caballo salta de pantalla en pantalla.',
+    jugadores: '2–10',
+    modo: 'Varios móviles',
+    cinta: 'amarilla'
+  },
+  {
+    nombre: 'Cubilete',
+    url: 'https://cubilete-gamma.vercel.app/',
+    icono: 'img/juegos/cubilete.png',
+    desc: 'Póker de dados en un solo móvil que se va pasando de mano en mano.',
+    jugadores: '1–8',
+    modo: 'Un móvil',
+    cinta: 'azul'
+  },
+  {
+    nombre: 'Ha habido un asesinato',
+    url: 'https://ha-habido-un-asesinato.vercel.app/',
+    icono: 'img/juegos/ha-habido-un-asesinato.png',
+    desc: 'Cada uno recibe su sobre confidencial. Interroga, sospecha y descubre al asesino.',
+    jugadores: '3–8',
+    modo: 'Varios móviles',
+    cinta: 'roja'
+  }
+];
