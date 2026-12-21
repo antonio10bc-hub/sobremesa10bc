@@ -11,8 +11,8 @@
           <h2>${esc(j.nombre)}</h2>
           <p>${esc(j.desc)}</p>
           <div class="tags">
-            <span class="tag">👥 ${esc(j.jugadores)}</span>
-            <span class="tag">📱 ${esc(j.modo)}</span>
+            <span class="tag">${esc(j.jugadores)} jugadores</span>
+            <span class="tag">${esc(j.modo)}</span>
           </div>
         </div>
         <span class="jugar" aria-hidden="true">Jugar ›</span>
