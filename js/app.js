@@ -12,6 +12,7 @@
           <p>${esc(j.desc)}</p>
           <div class="tags">
             <span class="tag">${esc(j.jugadores)} jugadores</span>
+            <span class="tag">${esc(j.duracion)}</span>
             <span class="tag">${esc(j.modo)}</span>
           </div>
         </div>
@@ -22,7 +23,7 @@
   document.querySelector('.filtros').addEventListener('click', e => {
     const b = e.target.closest('.chip');
     if (!b) return;
-    document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b));
+    document.querySelectorAll('.chip').forEach(c => { c.classList.toggle('on', c === b); c.setAttribute('aria-pressed', c === b); });
     pinta(b.dataset.f);
   });
 

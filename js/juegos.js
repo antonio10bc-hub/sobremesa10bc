@@ -1,5 +1,5 @@
 // Directorio de juegos. Para añadir uno nuevo: copia un bloque, pon su icono en img/juegos/ y listo.
-// jugadores: texto corto. modo: 'Un móvil' o 'Varios móviles'. cinta: color de la cinta adhesiva.
+// jugadores y duracion: texto corto. modo: 'Un móvil' o 'Varios móviles'. cinta: color de la cinta adhesiva.
 window.JUEGOS = [
   {
     nombre: 'El Caballero',
@@ -7,6 +7,7 @@ window.JUEGOS = [
     icono: 'img/juegos/el-caballero.png',
     desc: 'Pon los móviles en círculo sobre la mesa: el caballo salta de pantalla en pantalla.',
     jugadores: '2–10',
+    duracion: '~10 min',
     modo: 'Varios móviles',
     cinta: 'amarilla'
   },
@@ -16,6 +17,7 @@ window.JUEGOS = [
     icono: 'img/juegos/cubilete.png',
     desc: 'Póker de dados en un solo móvil que se va pasando de mano en mano.',
     jugadores: '1–8',
+    duracion: '~10 min',
     modo: 'Un móvil',
     cinta: 'azul'
   },
@@ -25,6 +27,7 @@ window.JUEGOS = [
     icono: 'img/juegos/ha-habido-un-asesinato.png',
     desc: 'Cada uno recibe su sobre confidencial. Interroga, sospecha y descubre al asesino.',
     jugadores: '3–8',
+    duracion: '~30 min',
     modo: 'Varios móviles',
     cinta: 'roja'
   }

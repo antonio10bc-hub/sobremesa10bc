@@ -8,6 +8,13 @@
   <meta name="theme-color" content="#fbf6ea" />
   <meta property="og:title" content="Sobremesa10bc" />
   <meta property="og:description" content="Juegos pequeñitos para la sobremesa, con el móvil." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sobremesa10bc.vercel.app/" />
+  <meta property="og:image" content="https://sobremesa10bc.vercel.app/img/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Sobremesa10bc: El Caballero, Cubilete y Ha habido un asesinato" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="favicon.png" type="image/png" sizes="64x64" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="manifest" href="manifest.json" />
@@ -24,12 +31,15 @@
     </header>
 
     <div class="filtros" role="group" aria-label="Filtrar juegos">
-      <button class="chip on" data-f="todos">Todos</button>
-      <button class="chip" data-f="Un móvil">Un móvil</button>
-      <button class="chip" data-f="Varios móviles">Varios móviles</button>
+      <button class="chip on" aria-pressed="true" data-f="todos">Todos</button>
+      <button class="chip" aria-pressed="false" data-f="Un móvil">Un móvil</button>
+      <button class="chip" aria-pressed="false" data-f="Varios móviles">Varios móviles</button>
     </div>
 
     <section id="lista" class="lista" aria-live="polite"></section>
+    <noscript>
+      <p><a href="https://el-caballero.vercel.app/">El Caballero</a> · <a href="https://cubilete-gamma.vercel.app/">Cubilete</a> · <a href="https://ha-habido-un-asesinato.vercel.app/">Ha habido un asesinato</a></p>
+    </noscript>
 
     <p class="hand pronto">Pronto, más juegos en la mesa…</p>
     <footer class="pie"><a href="https://antonio10bc.com" target="_blank" rel="noopener">antonio10bc.com</a></footer>
