@@ -3,6 +3,16 @@
 // aparte: true pone un separador antes del juego.
 window.JUEGOS = [
   {
+    nombre: 'Pique',
+    url: 'https://pique-delta.vercel.app/',
+    icono: 'img/juegos/pique.png',
+    desc: 'Pesca más que nadie y fastidia al resto con hielo, cangrejos y peces globo.',
+    jugadores: '2–10',
+    duracion: '~2 min',
+    modo: 'Varios móviles',
+    cinta: 'verde'
+  },
+  {
     nombre: 'El Caballero',
     url: 'https://el-caballero.vercel.app/',
     icono: 'img/juegos/el-caballero.png',
@@ -30,17 +40,7 @@ window.JUEGOS = [
     jugadores: '3–8',
     duracion: '~30 min',
     modo: 'Varios móviles',
-    cinta: 'roja'
-  },
-  {
-    nombre: 'Pique',
-    url: 'https://pique-delta.vercel.app/',
-    icono: 'img/juegos/pique.png',
-    desc: 'Pesca más que nadie y fastidia al resto con hielo, cangrejos y peces globo.',
-    jugadores: '2–10',
-    duracion: '~2 min',
-    modo: 'Varios móviles',
-    cinta: 'verde',
+    cinta: 'roja',
     aparte: true
   }
 ];
