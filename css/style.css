@@ -79,17 +79,20 @@ button { font: inherit; color: inherit; }
   animation: entra 0.45s cubic-bezier(.2, 1.4, .4, 1) both; animation-delay: calc(var(--i) * 70ms);
   transition: transform 0.15s ease;
 }
-.juego:nth-child(even) { --rot: 0.7deg; }
+.juego.par { --rot: 0.7deg; }
 .juego:hover { transform: rotate(0deg) translateY(-3px); }
 .juego:active { transform: rotate(0deg) translateY(2px); }
 @keyframes entra { from { opacity: 0; transform: translateY(16px) rotate(-3deg); } }
+
+/* separador: costura a mano entre grupos de juegos */
+.corte { width: 100%; height: 0; margin: 14px 0; border: 0; border-top: 4px dashed var(--c-edge-2); transform: rotate(-0.6deg); }
 
 /* cinta adhesiva */
 .juego::before {
   content: ''; position: absolute; top: -10px; left: 28px; width: 82px; height: 20px;
   background: rgba(255, 226, 140, 0.85); transform: rotate(-5deg); pointer-events: none;
 }
-.juego:nth-child(even)::before { left: auto; right: 26px; transform: rotate(6deg); }
+.juego.par::before { left: auto; right: 26px; transform: rotate(6deg); }
 .cinta-azul::before { background: rgba(170, 215, 240, 0.85); }
 .cinta-roja::before { background: rgba(240, 160, 150, 0.85); }
 .cinta-verde::before { background: rgba(170, 220, 150, 0.85); }

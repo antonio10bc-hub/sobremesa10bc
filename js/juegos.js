@@ -1,5 +1,6 @@
 // Directorio de juegos. Para añadir uno nuevo: copia un bloque, pon su icono en img/juegos/ y listo.
 // jugadores y duracion: texto corto. modo: 'Un móvil' o 'Varios móviles'. cinta: color de la cinta adhesiva.
+// aparte: true pone un separador antes del juego.
 window.JUEGOS = [
   {
     nombre: 'El Caballero',
@@ -30,5 +31,16 @@ window.JUEGOS = [
     duracion: '~30 min',
     modo: 'Varios móviles',
     cinta: 'roja'
+  },
+  {
+    nombre: 'Pique',
+    url: 'https://pique-delta.vercel.app/',
+    icono: 'img/juegos/pique.png',
+    desc: 'Pesca más que nadie y fastidia al resto con hielo, cangrejos y peces globo.',
+    jugadores: '2–10',
+    duracion: '~2 min',
+    modo: 'Varios móviles',
+    cinta: 'verde',
+    aparte: true
   }
 ];

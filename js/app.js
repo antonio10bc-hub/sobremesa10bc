@@ -4,8 +4,8 @@
 
   function pinta(filtro) {
     const juegos = window.JUEGOS.filter(j => filtro === 'todos' || j.modo === filtro);
-    lista.innerHTML = juegos.map((j, i) => `
-      <a class="juego cinta-${esc(j.cinta)}" href="${esc(j.url)}" style="--i:${i}">
+    lista.innerHTML = juegos.map((j, i) => `${j.aparte && i ? '<hr class="corte" />' : ''}
+      <a class="juego${i % 2 ? ' par' : ''} cinta-${esc(j.cinta)}" href="${esc(j.url)}" style="--i:${i}">
         <img class="ico" src="${esc(j.icono)}" alt="" width="72" height="72" loading="lazy" />
         <div class="info">
           <h2>${esc(j.nombre)}</h2>
