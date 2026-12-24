@@ -1,12 +1,14 @@
 // Directorio de juegos. Para añadir uno nuevo: copia un bloque, pon su icono en img/juegos/ y listo.
 // jugadores y duracion: texto corto. modo: 'Un móvil' o 'Varios móviles'. cinta: color de la cinta adhesiva.
 // video: vista previa sin extensión (video/x.mp4 vertical 9:16 sin sonido y video/x.webp de portada). Sin video no sale el botón.
+// gesto: cómo se mueve el icono: 'rueda', 'salta', 'colea' o 'balancea'. Sin gesto se queda quieto.
 // aparte: true pone un separador antes del juego.
 window.JUEGOS = [
   {
     nombre: 'Pique',
     url: 'https://pique-delta.vercel.app/',
     icono: 'img/juegos/pique.png',
+    gesto: 'colea',
     video: 'video/pique',
     desc: 'Pesca más que nadie y fastidia al resto con hielo, cangrejos y peces globo.',
     jugadores: '2–10',
@@ -18,6 +20,7 @@ window.JUEGOS = [
     nombre: 'El Caballero',
     url: 'https://el-caballero.vercel.app/',
     icono: 'img/juegos/el-caballero.png',
+    gesto: 'salta',
     video: 'video/el-caballero',
     desc: 'Pon los móviles en círculo sobre la mesa: el caballo salta de pantalla en pantalla.',
     jugadores: '2–10',
@@ -29,6 +32,7 @@ window.JUEGOS = [
     nombre: 'Cubilete',
     url: 'https://cubilete-gamma.vercel.app/',
     icono: 'img/juegos/cubilete.png',
+    gesto: 'rueda',
     video: 'video/cubilete',
     desc: 'Póker de dados en un solo móvil que se va pasando de mano en mano.',
     jugadores: '1–8',
@@ -40,6 +44,7 @@ window.JUEGOS = [
     nombre: 'Ha habido un asesinato',
     url: 'https://ha-habido-un-asesinato.vercel.app/',
     icono: 'img/juegos/ha-habido-un-asesinato.png',
+    gesto: 'balancea',
     video: 'video/ha-habido-un-asesinato',
     desc: 'Cada uno recibe su sobre confidencial. Interroga, sospecha y descubre al asesino.',
     jugadores: '3–8',

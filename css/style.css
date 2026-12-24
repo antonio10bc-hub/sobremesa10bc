@@ -23,6 +23,7 @@
   --shadow-paper: 2px 3px 0 var(--shadow-ink);
   --shadow-card: 3px 4px 0 var(--c-edge-1), 6px 8px 0 var(--c-edge-2), 9px 13px 16px rgba(110, 80, 40, 0.22);
   --r: 4px;
+  --muelle: cubic-bezier(.3, 1.9, .5, 1);
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -64,10 +65,16 @@ button { font: inherit; color: inherit; }
 .filtros { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 48px; }
 .chip {
   border: none; border-radius: var(--r); background: #fff; padding: 7px 12px; cursor: pointer;
-  font-size: 0.85rem; box-shadow: var(--shadow-paper); transition: transform 0.08s;
+  font-size: 0.85rem; box-shadow: var(--shadow-paper);
 }
-.chip:active { transform: translateY(2px); }
 .chip.on { background: var(--c-gold); }
+
+/* ---------- Pulsar ---------- */
+/* Al pulsar, el papel baja justo lo que mide su sombra y la aplasta; al soltar, rebota */
+.chip, .ver, .jugar, .cerrar { transition: translate 0.3s var(--muelle), box-shadow 0.3s var(--muelle); }
+.chip:active, .ver:active, .cerrar:active, .visor .jugar:active, .ficha:active .jugar {
+  translate: 2px 3px; box-shadow: 0 0 0 var(--shadow-ink); transition-duration: 0.05s;
+}
 
 /* ---------- Tarjetas de juego ---------- */
 .lista { display: flex; flex-direction: column; gap: 46px; }
@@ -75,17 +82,23 @@ button { font: inherit; color: inherit; }
   position: relative;
   background: var(--c-paper); border-radius: 3px; box-shadow: var(--shadow-card);
   transform: rotate(var(--rot, -0.6deg));
-  animation: entra 0.45s cubic-bezier(.2, 1.4, .4, 1) both; animation-delay: calc(var(--i) * 70ms);
-  transition: transform 0.15s ease;
+  --t: calc(var(--i) * 70ms);
+  animation: entra 0.45s cubic-bezier(.2, 1.4, .4, 1) var(--t) backwards, golpe 0.2s ease-out calc(var(--t) + 0.55s);
+  transition: transform 0.3s var(--muelle), box-shadow 0.3s var(--muelle);
 }
 .ficha {
   display: grid; grid-template-columns: 72px 1fr; gap: 6px 14px; align-items: center;
   padding: 18px 16px 14px; text-decoration: none;
 }
 .juego.par { --rot: 0.7deg; }
-.juego:hover { transform: rotate(0deg) translateY(-3px); }
-.juego:active { transform: rotate(0deg) translateY(2px); }
+@media (hover: hover) { .juego:hover { transform: rotate(0deg) translateY(-3px); } }
+/* solo si se pulsa la ficha: «Míralo» se hunde por su cuenta */
+.juego:has(.ficha:active) {
+  transform: rotate(0deg) translate(3px, 4px); transition-duration: 0.05s;
+  box-shadow: 0 0 0 var(--c-edge-1), 3px 4px 0 var(--c-edge-2), 4px 6px 8px rgba(110, 80, 40, 0.22);
+}
 @keyframes entra { from { opacity: 0; transform: translateY(16px) rotate(-3deg); } }
+@keyframes golpe { 40% { translate: 0 3px; } }
 
 /* separador: costura a mano entre grupos de juegos */
 .corte { width: 100%; height: 0; margin: 14px 0; border: 0; border-top: 4px dashed var(--c-edge-2); transform: rotate(-0.6deg); }
@@ -94,7 +107,9 @@ button { font: inherit; color: inherit; }
 .juego::before {
   content: ''; position: absolute; top: -10px; left: 28px; width: 82px; height: 20px;
   background: rgba(255, 226, 140, 0.85); transform: rotate(-5deg); pointer-events: none;
+  animation: pega 0.2s cubic-bezier(.5, 0, .9, .6) calc(var(--t) + 0.4s) backwards;
 }
+@keyframes pega { from { opacity: 0; translate: 0 -16px; scale: 1.5; rotate: -14deg; } }
 .juego.par::before { left: auto; right: 108px; transform: rotate(6deg); }
 .cinta-azul::before { background: rgba(170, 215, 240, 0.85); }
 .cinta-roja::before { background: rgba(240, 160, 150, 0.85); }
@@ -104,17 +119,44 @@ button { font: inherit; color: inherit; }
 .ver {
   position: absolute; top: 13px; right: 12px; display: flex; align-items: center; gap: 5px;
   border: 0; border-radius: var(--r); background: #fff; padding: 5px 9px; cursor: pointer;
-  font-size: 0.78rem; line-height: 1.2; box-shadow: var(--shadow-paper); transform: rotate(2deg); transition: transform 0.08s;
+  font-size: 0.78rem; line-height: 1.2; box-shadow: var(--shadow-paper); transform: rotate(2deg);
 }
 .ver::before { content: ''; border: solid transparent; border-width: 5px 0 5px 8px; border-left-color: var(--c-red); }
 .ver::after { content: ''; position: absolute; inset: -10px -10px -8px; } /* más fácil de acertar con el dedo */
-.ver:hover { background: var(--c-gold); }
-.ver:active { transform: rotate(2deg) translateY(2px); }
+@media (hover: hover) { .ver:hover { background: var(--c-gold); } }
 .juego:has(.ver) h2 { padding-right: 78px; }
 
 .ico {
   grid-row: 1 / 3; align-self: start; width: 72px; height: 72px; border-radius: 14px;
-  box-shadow: var(--shadow-paper); background: var(--c-paper-warm);
+  box-shadow: var(--shadow-paper); background: var(--c-paper-warm); overflow: hidden;
+}
+.ico img { display: block; width: 100%; height: 100%; }
+
+/* gestos: el dibujo se mueve dentro del marco, un poco ampliado para que no asomen los bordes */
+.ico-rueda { background: #2f6a40; }
+.ico-rueda.mueve img { animation: rueda 0.8s cubic-bezier(.3, .1, .2, 1); }
+.ico-salta.mueve { animation: salta 0.7s ease-in-out; }
+.ico-colea.mueve img { animation: colea 0.8s ease-in-out; }
+.ico-balancea.mueve img { animation: balancea 1s ease-in-out; }
+@keyframes rueda { 45% { scale: 0.8; } 80% { transform: rotate(374deg); scale: 1.06; } to { transform: rotate(360deg); } }
+@keyframes salta {
+  18% { transform: scale(1.08, 0.88) translateY(4px); }
+  45% { transform: translateY(-15px) rotate(-9deg); }
+  72% { transform: scale(1.07, 0.9) translateY(4px); }
+  87% { transform: translateY(-3px); }
+}
+@keyframes colea {
+  15%, 85% { scale: 1.2; }
+  25% { transform: translateX(-3px) rotate(-7deg); }
+  45% { transform: translateX(3px) rotate(7deg); }
+  62% { transform: translateX(-2px) rotate(-5deg); }
+  78% { transform: translateX(1px) rotate(3deg); }
+}
+@keyframes balancea {
+  15%, 85% { scale: 1.2; }
+  28% { transform: rotate(-9deg); }
+  52% { transform: rotate(8deg); }
+  75% { transform: rotate(-4deg); }
 }
 .info h2 { font-family: var(--font-title); font-weight: 700; font-size: 1.3rem; margin: 0 0 3px; color: var(--c-ink-soft); line-height: 1.1; }
 .info p { margin: 0; font-size: 0.9rem; line-height: 1.35; color: var(--c-ink); font-weight: 700; }
@@ -135,7 +177,10 @@ button { font: inherit; color: inherit; }
   border: 0; padding: 12px; margin: auto; background: none; color: inherit; overflow: visible;
   max-width: 100vw; max-height: 100dvh;
 }
-.visor::backdrop { background: rgba(61, 43, 31, 0.6); }
+.visor::backdrop { background: rgba(61, 43, 31, 0.6); animation: aparece 0.2s ease-out; }
+/* salida: dura lo mismo que SALIDA en app.js */
+.visor.sale::backdrop { animation: desaparece 0.18s ease-in forwards; }
+.visor.sale .visor-hoja { animation: despide 0.18s ease-in forwards; }
 .visor-hoja {
   --alto: min(640px, 100dvh - 150px, (100vw - 48px) * 16 / 9);
   position: relative; display: flex; flex-direction: column; gap: 10px; width: calc(var(--alto) * 9 / 16 + 24px);
@@ -147,6 +192,9 @@ button { font: inherit; color: inherit; }
   background: rgba(255, 226, 140, 0.9); transform: rotate(-3deg);
 }
 @keyframes abre { from { opacity: 0; transform: translateY(18px) rotate(-2deg) scale(.96); } }
+@keyframes aparece { from { opacity: 0; } }
+@keyframes desaparece { to { opacity: 0; } }
+@keyframes despide { to { opacity: 0; transform: translateY(26px) rotate(2deg) scale(.95); } }
 .visor header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .visor h2 { font-family: var(--font-title); font-weight: 700; font-size: 1.2rem; line-height: 1.1; margin: 0; color: var(--c-ink-soft); }
 .cerrar {
@@ -154,7 +202,6 @@ button { font: inherit; color: inherit; }
   background: #fff; box-shadow: var(--shadow-paper); font-size: 0.9rem; line-height: 1;
 }
 .cerrar::after { content: ''; position: absolute; inset: -7px; }
-.cerrar:active { transform: translateY(2px); }
 .visor video {
   display: block; width: 100%; height: var(--alto); object-fit: cover; border-radius: 3px;
   background: var(--c-notebook); cursor: pointer;
@@ -166,4 +213,7 @@ html:has(.visor[open]) { overflow: hidden; }
 .pie { text-align: center; color: var(--c-muted); font-size: 0.8rem; margin-top: 26px; }
 .pie a { color: var(--c-ink-soft); }
 
-@media (prefers-reduced-motion: reduce) { .juego, .visor-hoja { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .juego, .juego::before, .visor-hoja, .visor::backdrop { animation: none; }
+  .juego, .chip, .ver, .jugar, .cerrar { transition: none; }
+}
