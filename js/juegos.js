@@ -17,6 +17,18 @@ window.JUEGOS = [
     cinta: 'verde'
   },
   {
+    nombre: 'Sports Roulette',
+    url: 'https://sports-roulette.vercel.app/',
+    icono: 'img/juegos/sports-roulette.png',
+    gesto: 'rueda',
+    video: 'video/sports-roulette',
+    desc: 'La ruleta elige deporte y rival: bolos, tenis, golf, baloncesto… en menos de un minuto.',
+    jugadores: '2–10',
+    duracion: '~10 min',
+    modo: 'Varios móviles',
+    cinta: 'roja'
+  },
+  {
     nombre: 'El Caballero',
     url: 'https://el-caballero.vercel.app/',
     icono: 'img/juegos/el-caballero.png',
@@ -29,18 +41,6 @@ window.JUEGOS = [
     cinta: 'amarilla'
   },
   {
-    nombre: 'Maleza',
-    url: 'https://maleza-alpha.vercel.app/',
-    icono: 'img/juegos/maleza.png',
-    gesto: 'balancea',
-    video: 'video/maleza',
-    desc: 'Sal a la calle, abre cajas por el mapa y reta a los demás a piedra, papel o tijera.',
-    jugadores: '2–20',
-    duracion: '15–60 min',
-    modo: 'Varios móviles',
-    cinta: 'verde'
-  },
-  {
     nombre: 'Cubilete',
     url: 'https://cubilete-gamma.vercel.app/',
     icono: 'img/juegos/cubilete.png',
@@ -51,6 +51,18 @@ window.JUEGOS = [
     duracion: '~10 min',
     modo: 'Un móvil',
     cinta: 'azul'
+  },
+  {
+    nombre: 'Maleza',
+    url: 'https://maleza-alpha.vercel.app/',
+    icono: 'img/juegos/maleza.png',
+    gesto: 'balancea',
+    video: 'video/maleza',
+    desc: 'Sal a la calle, abre cajas por el mapa y reta a los demás a piedra, papel o tijera.',
+    jugadores: '2–20',
+    duracion: '15–60 min',
+    modo: 'Varios móviles',
+    cinta: 'verde'
   },
   {
     nombre: 'Ha habido un asesinato',
