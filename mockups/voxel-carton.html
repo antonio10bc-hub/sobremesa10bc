@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mockup · Estilo voxel-cartón · Sobremesa10bc</title>
+<style>
+  @font-face {
+    font-family: 'Fredoka';
+    src: url('fonts/fredoka-latin-700-normal.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
+  }
+
+  :root {
+    --kraft: #c8945a;
+    --kraft-claro: #dcae7a;
+    --kraft-oscuro: #94602f;
+    --ink: #3b2412;
+    --papel: #fff6e4;
+    --sombra: #6e4621;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { margin: 0; min-height: 100%; }
+
+  body {
+    font-family: 'Fredoka', system-ui, sans-serif;
+    color: var(--ink);
+    padding: 28px 18px 48px;
+    /* Cartón ondulado: bandas finas en diagonal sobre color kraft */
+    background-color: var(--kraft);
+    background-image:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 3px, transparent 3px 9px),
+      repeating-linear-gradient(0deg, rgba(60,30,10,.06) 0 2px, transparent 2px 14px),
+      linear-gradient(180deg, var(--kraft-claro), var(--kraft) 45%, var(--kraft-oscuro));
+  }
+
+  header {
+    text-align: center;
+    margin: 0 auto 28px;
+    max-width: 720px;
+  }
+
+  header p.etiqueta {
+    display: inline-block;
+    margin: 0 0 8px;
+    padding: 4px 12px;
+    background: var(--papel);
+    box-shadow: 0 4px 0 var(--sombra);
+    font-size: .8rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  header h1 {
+    margin: 0;
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    line-height: 1.05;
+    color: var(--papel);
+    text-shadow: 3px 4px 0 var(--sombra);
+  }
+
+  header p.nota {
+    margin: 10px auto 0;
+    max-width: 52ch;
+    font-size: .95rem;
+    color: var(--ink);
+  }
+
+  .rejilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 34px 26px;
+    max-width: 1040px;
+    margin: 0 auto;
+    perspective: 1100px;
+  }
+
+  /* ---------- Caja de cartón (cada juego) ---------- */
+  .caja {
+    position: relative;
+    background: var(--papel);
+    padding: 18px 18px 16px;
+    /* Pilas de "voxel": el borde sale en escalones, como bloques apilados */
+    box-shadow:
+      5px 5px 0 var(--kraft-oscuro),
+      10px 10px 0 var(--sombra),
+      14px 16px 18px rgba(40, 20, 5, .35);
+    transform: rotateX(4deg) rotateY(-4deg);
+    transform-style: preserve-3d;
+    transition: transform .35s cubic-bezier(.3, 1.6, .5, 1), box-shadow .35s;
+  }
+
+  .caja:nth-child(2n) { transform: rotateX(4deg) rotateY(4deg); }
+
+  .caja:hover {
+    transform: translateY(-8px) rotateX(0) rotateY(0);
+    box-shadow:
+      8px 9px 0 var(--kraft-oscuro),
+      15px 17px 0 var(--sombra),
+      20px 24px 26px rgba(40, 20, 5, .4);
+  }
+
+  /* Cinta de embalar, color según el juego */
+  .cinta {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    width: 46%;
+    height: 22px;
+    transform: translateX(-50%) rotate(-3deg);
+    background: var(--cinta);
+    opacity: .92;
+    box-shadow: 0 2px 0 rgba(0,0,0,.15);
+    background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.22) 0 2px, transparent 2px 7px);
+  }
+
+  /* Cubo de voxel flotando en la esquina */
+  .cubo {
+    position: absolute;
+    top: -20px;
+    right: -18px;
+    width: 34px;
+    height: 34px;
+    transform-style: preserve-3d;
+    transform: rotateX(-24deg) rotateY(-32deg);
+    animation: giro 7s linear infinite;
+    pointer-events: none;
+  }
+  .cubo i {
+    position: absolute;
+    inset: 0;
+    background: var(--cubo);
+    border: 2px solid rgba(0,0,0,.22);
+  }
+  .cubo .frente { transform: translateZ(17px); }
+  .cubo .lado   { transform: rotateY(90deg) translateZ(17px); filter: brightness(.78); }
+  .cubo .techo  { transform: rotateX(90deg) translateZ(17px); filter: brightness(1.18); }
+
+  @keyframes giro {
+    from { transform: rotateX(-24deg) rotateY(-32deg); }
+    to   { transform: rotateX(-24deg) rotateY(328deg); }
+  }
+
+  /* ---------- Icono en voxels ---------- */
+  .voxel {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    background: #2b1a0e;
+    overflow: hidden;
+    box-shadow: inset 0 0 0 3px var(--sombra);
+  }
+  .voxel img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
+    filter: saturate(1.12) contrast(1.06);
+  }
+  /* Rejilla de cubitos encima del icono */
+  .voxel::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(rgba(40,20,5,.28) 1px, transparent 1px) 0 0 / 12px 12px,
+      linear-gradient(90deg, rgba(40,20,5,.28) 1px, transparent 1px) 0 0 / 12px 12px;
+    mix-blend-mode: multiply;
+  }
+  /* Brillo en la esquina del bloque */
+  .voxel::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 30%;
+    background: linear-gradient(rgba(255,255,255,.22), transparent);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .caja h2 {
+    margin: 16px 0 4px;
+    font-size: 1.45rem;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+
+  .caja p.desc {
+    margin: 0 0 14px;
+    font-size: .95rem;
+    line-height: 1.35;
+    color: #5b3c22;
+    min-height: 3.9em;
+  }
+
+  .datos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .datos li {
+    padding: 4px 9px;
+    font-size: .8rem;
+    background: var(--kraft-claro);
+    box-shadow: 0 3px 0 var(--kraft-oscuro);
+  }
+  .datos li.modo { background: var(--cinta); color: #fff; box-shadow: 0 3px 0 rgba(0,0,0,.35); }
+
+  .boton {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 9px 16px 8px;
+    background: var(--papel);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 1rem;
+    box-shadow: 0 5px 0 var(--sombra);
+    transition: transform .08s, box-shadow .08s;
+  }
+  .boton:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--sombra); }
+
+  footer {
+    text-align: center;
+    margin-top: 40px;
+    font-size: .9rem;
+    color: var(--ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cubo { animation: none; }
+    .caja, .caja:hover { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="etiqueta">Mockup · estilo propuesto</p>
+  <h1>Voxel-cartón</h1>
+  <p class="nota">Cajas de cartón con bloques de voxel: los bordes salen en escalones, los iconos se ven en cubitos y cada juego lleva su cinta de color.</p>
+</header>
+
+<main class="rejilla">
+
+  <article class="caja" style="--cinta: #4f9a63;">
+    <span class="cinta"></span>
+    <span class="cubo" style="--cubo:#6dbd7e" aria-hidden="true"><i class="frente"></i><i class="lado"></i><i class="techo"></i></span>
+    <div class="voxel"><img src="img/pique.png" alt="Icono de Pique" /></div>
+    <h2>Pique</h2>
+    <p class="desc">Pesca más que nadie y fastidia al resto con hielo, cangrejos y peces globo.</p>
+    <ul class="datos">
+      <li>2–10 jugadores</li>
+      <li>~2 min</li>
+      <li class="modo">Varios móviles</li>
+    </ul>
+    <a class="boton" href="#">Jugar ›</a>
+  </article>
+
+  <article class="caja" style="--cinta: #d9a536;">
+    <span class="cinta"></span>
+    <span class="cubo" style="--cubo:#ffd35e" aria-hidden="true"><i class="frente"></i><i class="lado"></i><i class="techo"></i></span>
+    <div class="voxel"><img src="img/el-caballero.png" alt="Icono de El Caballero" /></div>
+    <h2>El Caballero</h2>
+    <p class="desc">Pon los móviles en círculo sobre la mesa: el caballo salta de pantalla en pantalla.</p>
+    <ul class="datos">
+      <li>2–10 jugadores</li>
+      <li>~10 min</li>
+      <li class="modo">Varios móviles</li>
+    </ul>
+    <a class="boton" href="#">Jugar ›</a>
+  </article>
+
+  <article class="caja" style="--cinta: #3f74b5;">
+    <span class="cinta"></span>
+    <span class="cubo" style="--cubo:#6fa3e0" aria-hidden="true"><i class="frente"></i><i class="lado"></i><i class="techo"></i></span>
+    <div class="voxel"><img src="img/cubilete.png" alt="Icono de Cubilete" /></div>
+    <h2>Cubilete</h2>
+    <p class="desc">Póker de dados en un solo móvil que se va pasando de mano en mano.</p>
+    <ul class="datos">
+      <li>1–8 jugadores</li>
+      <li>~10 min</li>
+      <li class="modo">Un móvil</li>
+    </ul>
+    <a class="boton" href="#">Jugar ›</a>
+  </article>
+
+  <article class="caja" style="--cinta: #3d6b3a;">
+    <span class="cinta"></span>
+    <span class="cubo" style="--cubo:#7fae5a" aria-hidden="true"><i class="frente"></i><i class="lado"></i><i class="techo"></i></span>
+    <div class="voxel"><img src="img/maleza.png" alt="Icono de Maleza" /></div>
+    <h2>Maleza</h2>
+    <p class="desc">Ficha, icono y vista previa de Maleza en la mesa.</p>
+    <ul class="datos">
+      <li>Jugadores: ver ficha</li>
+      <li class="modo">Varios móviles</li>
+    </ul>
+    <a class="boton" href="#">Jugar ›</a>
+  </article>
+
+</main>
+
+<footer>Maqueta estática: los botones no llevan a ningún sitio.</footer>
+
+</body>
+</html>
