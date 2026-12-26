@@ -22,7 +22,7 @@ window.JUEGOS = [
     icono: 'img/juegos/sports-roulette.png',
     gesto: 'rueda',
     video: 'video/sports-roulette',
-    desc: 'La ruleta elige deporte y rival: bolos, tenis, golf, baloncesto… en menos de un minuto.',
+    desc: 'La ruleta elige deporte y rival: bolos, tenis, golf, baloncesto… Tú eliges las rondas y los segundos por ronda.',
     jugadores: '2–10',
     duracion: '~10 min',
     modo: 'Varios móviles',
