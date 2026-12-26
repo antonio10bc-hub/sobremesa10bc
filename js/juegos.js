@@ -29,6 +29,18 @@ window.JUEGOS = [
     cinta: 'amarilla'
   },
   {
+    nombre: 'Maleza',
+    url: 'https://maleza-alpha.vercel.app/',
+    icono: 'img/juegos/maleza.png',
+    gesto: 'balancea',
+    video: 'video/maleza',
+    desc: 'Sal a la calle, abre cajas por el mapa y reta a los demás a piedra, papel o tijera.',
+    jugadores: '2–20',
+    duracion: '15–60 min',
+    modo: 'Varios móviles',
+    cinta: 'verde'
+  },
+  {
     nombre: 'Cubilete',
     url: 'https://cubilete-gamma.vercel.app/',
     icono: 'img/juegos/cubilete.png',
