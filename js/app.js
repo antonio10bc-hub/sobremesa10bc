@@ -12,7 +12,6 @@
             <div class="tags">
               <span class="tag">${esc(j.jugadores)} jugadores</span>
               <span class="tag">${esc(j.duracion)}</span>
-              <span class="tag">${esc(j.modo)}</span>
             </div>
           </div>
           <span class="jugar" aria-hidden="true">Jugar ›</span>
