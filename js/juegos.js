@@ -8,7 +8,7 @@ window.JUEGOS = [
   {
     nombre: 'Pique',
     url: 'https://pique-delta.vercel.app/',
-    icono: 'img/juegos/pique.png',
+    icono: 'img/juegos/pique.webp',
     gesto: 'colea',
     video: 'video/pique',
     desc: 'Pesca más que nadie y fastidia al resto con hielo, cangrejos y peces globo.',
@@ -19,9 +19,9 @@ window.JUEGOS = [
   {
     nombre: 'Sports Roulette',
     url: 'https://sports-roulette.vercel.app/',
-    icono: 'img/juegos/sports-roulette.png',
+    icono: 'img/juegos/sports-roulette.webp',
     gesto: 'rueda',
-    fondo: '#ffc83a',
+    fondo: '#ffc63b',
     video: 'video/sports-roulette',
     desc: 'La ruleta elige deporte y rival: bolos, tenis, golf, baloncesto… Tú eliges las rondas y los segundos por ronda.',
     jugadores: '2–10',
@@ -31,7 +31,7 @@ window.JUEGOS = [
   {
     nombre: 'El Caballero',
     url: 'https://el-caballero.vercel.app/',
-    icono: 'img/juegos/el-caballero.png',
+    icono: 'img/juegos/el-caballero.webp',
     gesto: 'salta',
     video: 'video/el-caballero',
     desc: 'Pon los móviles en círculo sobre la mesa: el caballo salta de pantalla en pantalla.',
@@ -42,9 +42,9 @@ window.JUEGOS = [
   {
     nombre: 'Cubilete',
     url: 'https://cubilete-gamma.vercel.app/',
-    icono: 'img/juegos/cubilete.png',
+    icono: 'img/juegos/cubilete.webp',
     gesto: 'rueda',
-    fondo: '#2f6a40',
+    fondo: '#db9f1e',
     video: 'video/cubilete',
     desc: 'Póker de dados en un solo móvil que se va pasando de mano en mano.',
     jugadores: '1–8',
@@ -54,7 +54,7 @@ window.JUEGOS = [
   {
     nombre: 'Maleza',
     url: 'https://maleza-alpha.vercel.app/',
-    icono: 'img/juegos/maleza.png',
+    icono: 'img/juegos/maleza.webp',
     gesto: 'balancea',
     video: 'video/maleza',
     desc: 'Sal a la calle, abre cajas por el mapa y reta a los demás a piedra, papel o tijera.',
