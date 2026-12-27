@@ -44,7 +44,7 @@ window.JUEGOS = [
     url: 'https://cubilete-gamma.vercel.app/',
     icono: 'img/juegos/cubilete.webp',
     gesto: 'rueda',
-    fondo: '#db9f1e',
+    fondo: '#eea720',
     video: 'video/cubilete',
     desc: 'Póker de dados en un solo móvil que se va pasando de mano en mano.',
     jugadores: '1–8',
