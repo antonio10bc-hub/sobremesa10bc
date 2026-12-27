@@ -46,7 +46,7 @@ button { font: inherit; color: inherit; }
 }
 
 /* ---------- Cabecera ---------- */
-.hero { text-align: center; margin: 8px 0 26px; }
+.hero { text-align: center; margin: 8px 0 48px; }
 .hand { font-family: var(--font-hand); color: var(--c-red); margin: 0; }
 .hand-top { font-size: 1.15rem; transform: rotate(-3deg); }
 .logo {
@@ -61,18 +61,10 @@ button { font: inherit; color: inherit; }
 }
 .sub { margin: 0 auto; max-width: 30ch; color: var(--c-muted); font-size: 0.98rem; text-wrap: balance; }
 
-/* ---------- Filtros ---------- */
-.filtros { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 48px; }
-.chip {
-  border: none; border-radius: var(--r); background: #fff; padding: 7px 12px; cursor: pointer;
-  font-size: 0.85rem; box-shadow: var(--shadow-paper);
-}
-.chip.on { background: var(--c-gold); }
-
 /* ---------- Pulsar ---------- */
 /* Al pulsar, el papel baja justo lo que mide su sombra y la aplasta; al soltar, rebota */
-.chip, .ver, .jugar, .cerrar { transition: translate 0.3s var(--muelle), box-shadow 0.3s var(--muelle); }
-.chip:active, .ver:active, .cerrar:active, .visor .jugar:active, .ficha:active .jugar {
+.ver, .jugar, .cerrar { transition: translate 0.3s var(--muelle), box-shadow 0.3s var(--muelle); }
+.ver:active, .cerrar:active, .visor .jugar:active, .ficha:active .jugar {
   translate: 2px 3px; box-shadow: 0 0 0 var(--shadow-ink); transition-duration: 0.05s;
 }
 
@@ -133,7 +125,6 @@ button { font: inherit; color: inherit; }
 .ico img { display: block; width: 100%; height: 100%; }
 
 /* gestos: el dibujo se mueve dentro del marco, un poco ampliado para que no asomen los bordes */
-.ico-rueda { background: #2f6a40; }
 .ico-rueda.mueve img { animation: rueda 0.8s cubic-bezier(.3, .1, .2, 1); }
 .ico-salta.mueve { animation: salta 0.7s ease-in-out; }
 .ico-colea.mueve img { animation: colea 0.8s ease-in-out; }
@@ -215,5 +206,5 @@ html:has(.visor[open]) { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   .juego, .juego::before, .visor-hoja, .visor::backdrop { animation: none; }
-  .juego, .chip, .ver, .jugar, .cerrar { transition: none; }
+  .juego, .ver, .jugar, .cerrar { transition: none; }
 }

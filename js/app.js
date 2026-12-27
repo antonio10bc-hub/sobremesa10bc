@@ -2,12 +2,10 @@
   const lista = document.getElementById('lista');
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  function pinta(filtro) {
-    const juegos = window.JUEGOS.filter(j => filtro === 'todos' || j.modo === filtro);
-    lista.innerHTML = juegos.map((j, i) => `${j.aparte && i ? '<hr class="corte" />' : ''}
+  lista.innerHTML = window.JUEGOS.map((j, i) => `${j.aparte && i ? '<hr class="corte" />' : ''}
       <article class="juego${i % 2 ? ' par' : ''} cinta-${esc(j.cinta)}" style="--i:${i}">
         <a class="ficha" href="${esc(j.url)}">
-          <span class="ico${j.gesto ? ` ico-${esc(j.gesto)}` : ''}"><img src="${esc(j.icono)}" alt="" width="72" height="72" loading="lazy" /></span>
+          <span class="ico${j.gesto ? ` ico-${esc(j.gesto)}` : ''}"${j.fondo ? ` style="background:${esc(j.fondo)}"` : ''}><img src="${esc(j.icono)}" alt="" width="72" height="72" loading="lazy" /></span>
           <div class="info">
             <h2>${esc(j.nombre)}</h2>
             <p>${esc(j.desc)}</p>
@@ -21,7 +19,6 @@
         </a>
         ${j.video ? `<button class="ver" type="button" data-ver="${esc(j.nombre)}" aria-label="Míralo: vista previa de ${esc(j.nombre)}">Míralo</button>` : ''}
       </article>`).join('');
-  }
 
   // ---------- Gestos de los iconos ----------
   const quieto = matchMedia('(prefers-reduced-motion: reduce)');
@@ -86,13 +83,4 @@
     if (visor.open) return; // ya se ha abierto otra
     video.pause(); video.removeAttribute('src'); video.load();
   });
-
-  document.querySelector('.filtros').addEventListener('click', e => {
-    const b = e.target.closest('.chip');
-    if (!b) return;
-    document.querySelectorAll('.chip').forEach(c => { c.classList.toggle('on', c === b); c.setAttribute('aria-pressed', c === b); });
-    pinta(b.dataset.f);
-  });
-
-  pinta('todos');
 })();

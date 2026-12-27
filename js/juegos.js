@@ -2,6 +2,7 @@
 // jugadores y duracion: texto corto. modo: 'Un móvil' o 'Varios móviles'. cinta: color de la cinta adhesiva.
 // video: vista previa sin extensión (video/x.mp4 vertical 9:16 sin sonido y video/x.webp de portada). Sin video no sale el botón.
 // gesto: cómo se mueve el icono: 'rueda', 'salta', 'colea' o 'balancea'. Sin gesto se queda quieto.
+// fondo: color de fondo del icono, para que no asome otro al girar. Va con el gesto 'rueda'.
 // aparte: true pone un separador antes del juego.
 window.JUEGOS = [
   {
@@ -21,6 +22,7 @@ window.JUEGOS = [
     url: 'https://sports-roulette.vercel.app/',
     icono: 'img/juegos/sports-roulette.png',
     gesto: 'rueda',
+    fondo: '#ffc83a',
     video: 'video/sports-roulette',
     desc: 'La ruleta elige deporte y rival: bolos, tenis, golf, baloncesto… Tú eliges las rondas y los segundos por ronda.',
     jugadores: '2–10',
@@ -45,6 +47,7 @@ window.JUEGOS = [
     url: 'https://cubilete-gamma.vercel.app/',
     icono: 'img/juegos/cubilete.png',
     gesto: 'rueda',
+    fondo: '#2f6a40',
     video: 'video/cubilete',
     desc: 'Póker de dados en un solo móvil que se va pasando de mano en mano.',
     jugadores: '1–8',
