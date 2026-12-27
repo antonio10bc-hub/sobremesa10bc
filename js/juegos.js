@@ -12,7 +12,7 @@ window.JUEGOS = [
     gesto: 'colea',
     video: 'video/pique',
     desc: 'Pesca más que nadie y fastidia al resto con hielo, cangrejos y peces globo.',
-    jugadores: '2–10',
+    jugadores: '2–20',
     duracion: '~2 min',
     cinta: 'verde'
   },
@@ -24,7 +24,7 @@ window.JUEGOS = [
     fondo: '#ffc63b',
     video: 'video/sports-roulette',
     desc: 'La ruleta elige deporte y rival: bolos, tenis, golf, baloncesto… Tú eliges las rondas y los segundos por ronda.',
-    jugadores: '2–10',
+    jugadores: '2–20',
     duracion: '~10 min',
     cinta: 'roja'
   },
@@ -35,7 +35,7 @@ window.JUEGOS = [
     gesto: 'salta',
     video: 'video/el-caballero',
     desc: 'Pon los móviles en círculo sobre la mesa: el caballo salta de pantalla en pantalla.',
-    jugadores: '2–10',
+    jugadores: '2–20',
     duracion: '~10 min',
     cinta: 'amarilla'
   },
@@ -47,7 +47,7 @@ window.JUEGOS = [
     fondo: '#eea720',
     video: 'video/cubilete',
     desc: 'Póker de dados en un solo móvil que se va pasando de mano en mano.',
-    jugadores: '1–8',
+    jugadores: '1–20',
     duracion: '~10 min',
     cinta: 'azul'
   },
@@ -58,7 +58,7 @@ window.JUEGOS = [
     gesto: 'balancea',
     video: 'video/maleza',
     desc: 'Sal a la calle, abre cajas por el mapa y reta a los demás a piedra, papel o tijera.',
-    jugadores: '2–20',
+    jugadores: '2–30',
     duracion: '15–60 min',
     cinta: 'verde'
   },
