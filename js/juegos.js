@@ -29,6 +29,18 @@ window.JUEGOS = [
     cinta: 'roja'
   },
   {
+    nombre: 'Cubilete',
+    url: 'https://cubilete-gamma.vercel.app/',
+    icono: 'img/juegos/cubilete.webp',
+    gesto: 'rueda',
+    fondo: '#eea720',
+    video: 'video/cubilete',
+    desc: 'Póker de dados: cada uno en su móvil o todos con uno solo, que va de mano en mano.',
+    jugadores: '1–20',
+    duracion: '~10 min',
+    cinta: 'azul'
+  },
+  {
     nombre: 'El Caballero',
     url: 'https://el-caballero.vercel.app/',
     icono: 'img/juegos/el-caballero.webp',
@@ -38,18 +50,6 @@ window.JUEGOS = [
     jugadores: '2–20',
     duracion: '~10 min',
     cinta: 'amarilla'
-  },
-  {
-    nombre: 'Cubilete',
-    url: 'https://cubilete-gamma.vercel.app/',
-    icono: 'img/juegos/cubilete.webp',
-    gesto: 'rueda',
-    fondo: '#eea720',
-    video: 'video/cubilete',
-    desc: 'Póker de dados en un solo móvil que se va pasando de mano en mano.',
-    jugadores: '1–20',
-    duracion: '~10 min',
-    cinta: 'azul'
   },
   {
     nombre: 'Maleza',
