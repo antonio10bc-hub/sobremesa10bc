@@ -29,6 +29,17 @@ window.JUEGOS = [
     cinta: 'roja'
   },
   {
+    nombre: 'Disc Ball',
+    url: 'https://disc-ball.vercel.app/',
+    icono: 'img/juegos/disc-ball.webp',
+    gesto: 'balancea',
+    video: 'video/disc-ball',
+    desc: 'Golf con frisbis: lanza el disco, gíralo en el aire y mételo en la cesta antes que nadie.',
+    jugadores: '2–20',
+    duracion: '~8 min',
+    cinta: 'amarilla'
+  },
+  {
     nombre: 'Cubilete',
     url: 'https://cubilete-gamma.vercel.app/',
     icono: 'img/juegos/cubilete.webp',
