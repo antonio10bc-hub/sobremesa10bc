@@ -18,7 +18,7 @@ window.JUEGOS = [
   },
   {
     nombre: 'Sports Roulette',
-    url: 'https://sports-roulette.vercel.app/',
+    url: 'https://sportsroulette.fun/',
     icono: 'img/juegos/sports-roulette.webp',
     gesto: 'rueda',
     fondo: '#ffc63b',
@@ -53,7 +53,7 @@ window.JUEGOS = [
   },
   {
     nombre: 'El Caballero',
-    url: 'https://el-caballero.vercel.app/',
+    url: 'https://caballero.quest/',
     icono: 'img/juegos/el-caballero.webp',
     gesto: 'salta',
     video: 'video/el-caballero',
@@ -75,7 +75,7 @@ window.JUEGOS = [
   },
   {
     nombre: 'Ha habido un asesinato',
-    url: 'https://ha-habido-un-asesinato.vercel.app/',
+    url: 'https://asesinato.casa/',
     icono: 'img/juegos/ha-habido-un-asesinato.png',
     gesto: 'balancea',
     video: 'video/ha-habido-un-asesinato',
