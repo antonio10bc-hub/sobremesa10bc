@@ -2,7 +2,7 @@
   const lista = document.getElementById('lista');
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  lista.innerHTML = window.JUEGOS.map((j, i) => `${j.aparte && i ? '<hr class="corte" />' : ''}
+  lista.innerHTML = window.JUEGOS.filter(j => !j.oculto).map((j, i) => `
       <article class="juego${i % 2 ? ' par' : ''} cinta-${esc(j.cinta)}" style="--i:${i}">
         <a class="ficha" href="${esc(j.url)}">
           <span class="ico${j.gesto ? ` ico-${esc(j.gesto)}` : ''}"${j.fondo ? ` style="background:${esc(j.fondo)}"` : ''}><img src="${esc(j.icono)}" alt="" width="72" height="72" loading="lazy" /></span>

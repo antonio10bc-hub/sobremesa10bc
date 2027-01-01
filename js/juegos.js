@@ -3,19 +3,8 @@
 // video: vista previa sin extensión (video/x.mp4 vertical 9:16 sin sonido y video/x.webp de portada). Sin video no sale el botón.
 // gesto: cómo se mueve el icono: 'rueda', 'salta', 'colea' o 'balancea'. Sin gesto se queda quieto.
 // fondo: color de fondo del icono, para que no asome otro al girar. Va con el gesto 'rueda'.
-// aparte: true pone un separador antes del juego.
+// oculto: true lo quita de la lista sin borrarlo (quítalo también del <noscript> y la descripción de index.html).
 window.JUEGOS = [
-  {
-    nombre: 'Pique',
-    url: 'https://pique-delta.vercel.app/',
-    icono: 'img/juegos/pique.webp',
-    gesto: 'colea',
-    video: 'video/pique',
-    desc: 'Pesca más que nadie y fastidia al resto con hielo, cangrejos y peces globo.',
-    jugadores: '2–20',
-    duracion: '~2 min',
-    cinta: 'verde'
-  },
   {
     nombre: 'Sports Roulette',
     url: 'https://sportsroulette.fun/',
@@ -27,6 +16,28 @@ window.JUEGOS = [
     jugadores: '2–20',
     duracion: '~10 min',
     cinta: 'roja'
+  },
+  {
+    nombre: 'Ha habido un asesinato',
+    url: 'https://asesinato.casa/',
+    icono: 'img/juegos/ha-habido-un-asesinato.png',
+    gesto: 'balancea',
+    video: 'video/ha-habido-un-asesinato',
+    desc: 'Cada uno recibe su sobre confidencial. Interroga, sospecha y descubre al asesino.',
+    jugadores: '3–8',
+    duracion: '~30 min',
+    cinta: 'roja'
+  },
+  {
+    nombre: 'Pique',
+    url: 'https://pique-delta.vercel.app/',
+    icono: 'img/juegos/pique.webp',
+    gesto: 'colea',
+    video: 'video/pique',
+    desc: 'Pesca más que nadie y fastidia al resto con hielo, cangrejos y peces globo.',
+    jugadores: '2–20',
+    duracion: '~2 min',
+    cinta: 'verde'
   },
   {
     nombre: 'Disc Ball',
@@ -52,6 +63,7 @@ window.JUEGOS = [
     cinta: 'azul'
   },
   {
+    oculto: true,
     nombre: 'El Caballero',
     url: 'https://caballero.quest/',
     icono: 'img/juegos/el-caballero.webp',
@@ -63,6 +75,7 @@ window.JUEGOS = [
     cinta: 'amarilla'
   },
   {
+    oculto: true,
     nombre: 'Maleza',
     url: 'https://maleza-alpha.vercel.app/',
     icono: 'img/juegos/maleza.webp',
@@ -72,17 +85,5 @@ window.JUEGOS = [
     jugadores: '2–30',
     duracion: '15–60 min',
     cinta: 'verde'
-  },
-  {
-    nombre: 'Ha habido un asesinato',
-    url: 'https://asesinato.casa/',
-    icono: 'img/juegos/ha-habido-un-asesinato.png',
-    gesto: 'balancea',
-    video: 'video/ha-habido-un-asesinato',
-    desc: 'Cada uno recibe su sobre confidencial. Interroga, sospecha y descubre al asesino.',
-    jugadores: '3–8',
-    duracion: '~30 min',
-    cinta: 'roja',
-    aparte: true
   }
 ];
