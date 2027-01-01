@@ -1,6 +1,6 @@
 // Directorio de juegos. Para añadir uno nuevo: copia un bloque, pon su icono en img/juegos/ y listo.
 // jugadores y duracion: texto corto. cinta: color de la cinta adhesiva.
-// banner: clip de la tarjeta, sin extensión (video/banner/x.mp4 apaisado 2:1, 800×400, sin sonido, y video/banner/x.webp de portada).
+// banner: clip de la tarjeta, sin extensión (video/banner/x.mp4 apaisado 2:1, 640×320, sin sonido, y video/banner/x.webp de portada).
 // desc: no se ve; la leen los lectores de pantalla como descripción del banner.
 // gesto: cómo se mueve el icono: 'rueda', 'salta', 'colea' o 'balancea'. Sin gesto se queda quieto.
 // fondo: color de fondo del icono, para que no asome otro al girar. Va con el gesto 'rueda'.
