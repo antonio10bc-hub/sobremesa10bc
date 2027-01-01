@@ -2,21 +2,23 @@
   const lista = document.getElementById('lista');
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+  const GENTE = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="7" cy="6.5" r="3.5"/><path d="M0 18c0-4 3-6.5 7-6.5s7 2.5 7 6.5z"/><path d="M13 3.2a3.5 3.5 0 0 1 0 6.6M15.5 12c2.7.7 4.5 3 4.5 6h-3.5"/></svg>';
+  const RELOJ = '<svg viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 1a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm1.2 4v4.5l3 1.8-1.2 2-4.2-2.5V5z"/></svg>';
+
   lista.innerHTML = window.JUEGOS.filter(j => !j.oculto).map((j, i) => `
       <article class="juego${i % 2 ? ' par' : ''} cinta-${esc(j.cinta)}" style="--i:${i}">
         <a class="ficha" href="${esc(j.url)}">
+          ${j.banner ? `<video class="banner" muted loop playsinline disablepictureinpicture preload="none" width="800" height="400" poster="${esc(j.banner)}.webp" data-src="${esc(j.banner)}.mp4" aria-label="${esc(j.desc)}"></video>` : ''}
           <span class="ico${j.gesto ? ` ico-${esc(j.gesto)}` : ''}"${j.fondo ? ` style="background:${esc(j.fondo)}"` : ''}><img src="${esc(j.icono)}" alt="" width="72" height="72" loading="lazy" /></span>
           <div class="info">
             <h2>${esc(j.nombre)}</h2>
-            <p>${esc(j.desc)}</p>
-            <div class="tags">
-              <span class="tag">${esc(j.jugadores)} jugadores</span>
-              <span class="tag">${esc(j.duracion)}</span>
+            <div class="datos">
+              <span aria-label="${esc(j.jugadores)} jugadores">${GENTE}${esc(j.jugadores)}</span>
+              <span>${RELOJ}${esc(j.duracion)}</span>
             </div>
           </div>
-          <span class="jugar" aria-hidden="true">Jugar ›</span>
+          <span class="jugar" aria-hidden="true">Jugar</span>
         </a>
-        ${j.video ? `<button class="ver" type="button" data-ver="${esc(j.nombre)}" aria-label="Míralo: vista previa de ${esc(j.nombre)}">Míralo</button>` : ''}
       </article>`).join('');
 
   // ---------- Gestos de los iconos ----------
@@ -32,7 +34,7 @@
   // De vez en cuando se mueve uno solo, de los que se ven y sin repetir
   let ultimo;
   setInterval(() => {
-    if (document.hidden || visor.open) return;
+    if (document.hidden) return;
     const aLaVista = [...lista.querySelectorAll('.juego')].filter(el => {
       const r = el.querySelector('.ico').getBoundingClientRect();
       return el !== ultimo && r.top >= 0 && r.bottom <= innerHeight;
@@ -44,42 +46,15 @@
   // Safari en iPhone solo aplica :active si alguien escucha los toques
   document.addEventListener('touchstart', () => {}, { passive: true });
 
-  // ---------- Vista previa ----------
-  // El vídeo solo se descarga al abrirla, y se suelta al cerrarla
-  const visor = document.getElementById('visor');
-  const video = visor.querySelector('video');
+  lista.addEventListener('click', e => gesto(e.target.closest('.juego')));
 
-  function abre(j) {
-    visor.querySelector('h2').textContent = j.nombre;
-    visor.querySelector('.jugar').href = j.url;
-    video.setAttribute('aria-label', `Vista previa de ${j.nombre}`);
-    visor.classList.remove('sale'); // por si el navegador lo cerró a mitad de la salida
-    video.poster = `${j.video}.webp`;
-    video.src = `${j.video}.mp4`;
-    visor.showModal();
-    video.play().catch(() => {}); // si el navegador no deja, queda la portada y se toca para verlo
-  }
-
-  const SALIDA = 180; // ms, como la animación de .visor.sale
-  function cierra() {
-    if (quieto.matches) return visor.close();
-    if (visor.classList.contains('sale')) return;
-    visor.classList.add('sale');
-    setTimeout(() => { visor.classList.remove('sale'); visor.close(); }, SALIDA);
-  }
-
-  lista.addEventListener('click', e => {
-    const b = e.target.closest('.ver');
-    if (b) abre(window.JUEGOS.find(j => j.nombre === b.dataset.ver));
-    else if (e.target.closest('.ficha')) gesto(e.target.closest('.juego'));
-  });
-  visor.addEventListener('click', e => {
-    if (e.target === visor || e.target.closest('.cerrar')) cierra();
-    else if (e.target === video) video.paused ? video.play().catch(() => {}) : video.pause();
-  });
-  visor.addEventListener('cancel', e => { e.preventDefault(); cierra(); }); // tecla Esc
-  visor.addEventListener('close', () => {
-    if (visor.open) return; // ya se ha abierto otra
-    video.pause(); video.removeAttribute('src'); video.load();
-  });
+  // ---------- Banners ----------
+  // Cada vídeo se descarga al asomar su tarjeta y solo se mueve mientras se ve.
+  // Con «reducir movimiento» o ahorro de datos se queda la portada.
+  const ojo = new IntersectionObserver(vistos => vistos.forEach(({ target: v, isIntersecting }) => {
+    if (!isIntersecting || quieto.matches || navigator.connection?.saveData) return v.pause();
+    if (!v.src) v.src = v.dataset.src;
+    v.play().catch(() => {}); // si el navegador no deja, queda la portada
+  }), { threshold: 0.4 });
+  lista.querySelectorAll('.banner').forEach(v => { v.muted = true; ojo.observe(v); });
 })();

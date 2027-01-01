@@ -1,6 +1,7 @@
 // Directorio de juegos. Para añadir uno nuevo: copia un bloque, pon su icono en img/juegos/ y listo.
 // jugadores y duracion: texto corto. cinta: color de la cinta adhesiva.
-// video: vista previa sin extensión (video/x.mp4 vertical 9:16 sin sonido y video/x.webp de portada). Sin video no sale el botón.
+// banner: clip de la tarjeta, sin extensión (video/banner/x.mp4 apaisado 2:1, 800×400, sin sonido, y video/banner/x.webp de portada).
+// desc: no se ve; la leen los lectores de pantalla como descripción del banner.
 // gesto: cómo se mueve el icono: 'rueda', 'salta', 'colea' o 'balancea'. Sin gesto se queda quieto.
 // fondo: color de fondo del icono, para que no asome otro al girar. Va con el gesto 'rueda'.
 // oculto: true lo quita de la lista sin borrarlo (quítalo también del <noscript> y la descripción de index.html).
@@ -11,10 +12,10 @@ window.JUEGOS = [
     icono: 'img/juegos/sports-roulette.webp',
     gesto: 'rueda',
     fondo: '#ffc63b',
-    video: 'video/sports-roulette',
+    banner: 'video/banner/sports-roulette',
     desc: 'La ruleta elige deporte y rival: bolos, tenis, golf, baloncesto… Tú eliges las rondas y los segundos por ronda.',
     jugadores: '2–20',
-    duracion: '~10 min',
+    duracion: '10 min',
     cinta: 'roja'
   },
   {
@@ -22,21 +23,21 @@ window.JUEGOS = [
     url: 'https://asesinato.casa/',
     icono: 'img/juegos/ha-habido-un-asesinato.png',
     gesto: 'balancea',
-    video: 'video/ha-habido-un-asesinato',
+    banner: 'video/banner/ha-habido-un-asesinato',
     desc: 'Cada uno recibe su sobre confidencial. Interroga, sospecha y descubre al asesino.',
     jugadores: '3–8',
-    duracion: '~30 min',
-    cinta: 'roja'
+    duracion: '30 min',
+    cinta: 'morada'
   },
   {
     nombre: 'Pique',
     url: 'https://pique-delta.vercel.app/',
     icono: 'img/juegos/pique.webp',
     gesto: 'colea',
-    video: 'video/pique',
+    banner: 'video/banner/pique',
     desc: 'Pesca más que nadie y fastidia al resto con hielo, cangrejos y peces globo.',
     jugadores: '2–20',
-    duracion: '~2 min',
+    duracion: '2 min',
     cinta: 'verde'
   },
   {
@@ -44,10 +45,10 @@ window.JUEGOS = [
     url: 'https://disc-ball.vercel.app/',
     icono: 'img/juegos/disc-ball.webp',
     gesto: 'balancea',
-    video: 'video/disc-ball',
+    banner: 'video/banner/disc-ball',
     desc: 'Golf con frisbis: lanza el disco, gíralo en el aire y mételo en la cesta antes que nadie.',
     jugadores: '2–20',
-    duracion: '~8 min',
+    duracion: '8 min',
     cinta: 'amarilla'
   },
   {
@@ -56,10 +57,10 @@ window.JUEGOS = [
     icono: 'img/juegos/cubilete.webp',
     gesto: 'rueda',
     fondo: '#eea720',
-    video: 'video/cubilete',
+    banner: 'video/banner/cubilete',
     desc: 'Póker de dados: cada uno en su móvil o todos con uno solo, que va de mano en mano.',
     jugadores: '1–20',
-    duracion: '~10 min',
+    duracion: '5 min',
     cinta: 'azul'
   },
   {
@@ -68,10 +69,9 @@ window.JUEGOS = [
     url: 'https://caballero.quest/',
     icono: 'img/juegos/el-caballero.webp',
     gesto: 'salta',
-    video: 'video/el-caballero',
     desc: 'Pon los móviles en círculo sobre la mesa: el caballo salta de pantalla en pantalla.',
     jugadores: '2–20',
-    duracion: '~10 min',
+    duracion: '10 min',
     cinta: 'amarilla'
   },
   {
@@ -80,7 +80,6 @@ window.JUEGOS = [
     url: 'https://maleza-alpha.vercel.app/',
     icono: 'img/juegos/maleza.webp',
     gesto: 'balancea',
-    video: 'video/maleza',
     desc: 'Sal a la calle, abre cajas por el mapa y reta a los demás a piedra, papel o tijera.',
     jugadores: '2–30',
     duracion: '15–60 min',
